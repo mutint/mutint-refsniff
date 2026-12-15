@@ -17,8 +17,10 @@ class RefsniffConfig(AppConfig):
         # The whole UI: one more way in on the Import data page, offered only while the
         # experiment has no reference -- a page that exists to *find* one has nothing to say
         # once there is one. `only_without_reference` is the flag this plugin asked core for.
+        # `first`: it is the other way to the same reference, so it sits beside Reference
+        # Sequence -- second, since core's head tab registers before any plugin's.
         register_import_tab('refsniff', 'Identify Reference from Reads', url_name='refsniff',
-                            only_without_reference=True)
+                            only_without_reference=True, first=True)
         register_about_section(self, name='mutint-refsniff', version=__version__,
                                template='about/sections/mutint_refsniff.html')
 
