@@ -11,6 +11,12 @@ class RefsniffConfig(AppConfig):
         from mutint_common.plugin_registry import register_plugin_urlpatterns
         from mutint_refsniff.version import __version__
 
+        # A run's log page links to this tab, where its hits are.
+        from mutint_common.job_link_registry import register_job_links
+        from mutint_refsniff import tasks
+        from mutint_refsniff.job_links import refsniff_job_links
+        register_job_links(self, tasks.run_refsniff, refsniff_job_links)
+
         register_plugin_urlpatterns([
             re_path(r'^refsniff/', include('mutint_refsniff.urls')),
         ])

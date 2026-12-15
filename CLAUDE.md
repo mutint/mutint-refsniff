@@ -32,6 +32,7 @@ presses Import. The tab leaves the strip once the genome lands.
 | `tasks.py` | the `@task`: fetch, sketch, look up, recorded on the row |
 | `views.py` | the page, the launch endpoint, the run list the page polls, deleting a run |
 | `models.py` | `RefsniffRun`, and the receiver that owns its directory |
+| `job_links.py` | what a run's job log links to: this tab, where its hits are (core's `job_link_registry`) |
 | `templates/refsniff/page.html`, `static/mutint_refsniff/page.js` | the tab and its script, lifted from mutint-breseq's launcher |
 
 ---
