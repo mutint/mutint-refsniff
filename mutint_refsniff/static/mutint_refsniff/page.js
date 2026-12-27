@@ -106,7 +106,7 @@
                          'data-accession="' + esc(hit.import_accession) + '" data-organism="' +
                          esc(hit.name) + '">Use as reference</button>';
             }
-            html.push("<tr><td title=\"" + esc(hit.title) + "\">" + esc(hit.name) +
+            html.push("<tr><td title=\"" + esc(hit.title) + "\">" + window.mutintOrganismHtml(hit.name) +
                       "</td><td>" + esc(num(hit.ani)) + "%</td><td>" +
                       esc(num(hit.completeness, 1)) + "%</td><td>" +
                       esc(num(hit.contamination, 1)) + "%</td><td>" + genomeCell(hit) +

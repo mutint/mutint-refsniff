@@ -28,7 +28,7 @@
     <p>Drop one FASTQ file of reads from this organism, or name a run in the SRA. The first
        16&nbsp;MB is sketched against RefSeq and the closest genomes come back ranked by how
        much of the genome the reads share with each, and the best one can then be imported
-       as <b>{{ experiment.name }}</b>'s reference.</p>
+       as <b>{{ experiment.name|italicize_names }}</b>'s reference.</p>
 
     {% if not tool_available %}
         <div class="alert alert-danger">
